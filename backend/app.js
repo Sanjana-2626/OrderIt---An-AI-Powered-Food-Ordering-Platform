@@ -64,6 +64,10 @@ app.use("/api/v1/ai", aiRoutes);
 app.set("view engine", "pug");
 app.set("views", path.join(__dirname, "views"));
 //--------------------------------------------------
+app.use((req, res, next) => {
+  console.log("REQUEST:", req.method, req.originalUrl);
+  next();
+});
 app.all("*", (req, res, next) => {
   res.status(404).json({
     status: "fail",
