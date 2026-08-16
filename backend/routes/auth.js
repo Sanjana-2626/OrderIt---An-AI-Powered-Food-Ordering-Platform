@@ -11,12 +11,7 @@ router.patch("/resetPassword/:token", authController.resetPassword);
 
 router.route("/logout").get(authController.logout);
 
-router.route("/me").get((req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "ME ROUTE IS WORKING"
-  });
-});
+router.route("/me").get(authController.protect, authController.getUserProfile);
 router
   .route("/password/update")
   .put(authController.protect, authController.updatePassword);
